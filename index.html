@@ -13,11 +13,11 @@
 
     const isMobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent);
 
-    window.addEventListener("load", function () {
-      if (isMobile) {
-        window.location.href = whatsappLink;
-      }
-    });
+    // تحويل فوري على الموبايل قبل تحميل الصفحة بالكامل
+    if (isMobile) {
+      document.documentElement.style.display = "none";
+      window.location.replace(whatsappLink);
+    }
   </script>
 
   <style>
@@ -223,6 +223,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="overlay">
     <main class="container">
@@ -284,7 +285,8 @@
       </section>
 
       <footer class="footer">
-        نجار في جدة — للتواصل عبر واتساب: <a href="https://wa.me/966578895820">0578895820</a>
+        نجار في جدة — للتواصل عبر واتساب:
+        <a href="https://wa.me/966578895820">0578895820</a>
       </footer>
     </main>
   </div>
